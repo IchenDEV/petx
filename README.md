@@ -2,12 +2,15 @@
 
 UI rendering packages for Codex desktop pets.
 
-The default renderer expects the current Codex pet atlas format:
+The renderer supports both Codex pet atlas versions:
 
 - `spritesheet.webp`
-- 8 columns by 9 rows
 - 192 x 208 px per frame
-- `pet.json` with `id`, `displayName`, `description`, `spritesheetPath`
+- V1: 8 columns by 9 rows (`1536x1872`); `spriteVersionNumber` is omitted
+- V2: 8 columns by 11 rows (`1536x2288`); `spriteVersionNumber` is `2`
+- `pet.json` with `id`, `displayName`, `description`, `spritesheetPath`, and the optional version field
+
+Omitting the version preserves the legacy V1 behavior. V2 adds 16 clockwise look directions in rows 9-10, beginning with `000°` at up/12 o'clock.
 
 Default animation rows:
 
@@ -136,6 +139,23 @@ const url = resolvePetSpritesheet(pet, '/pets/frieren/pet.json');
 ```
 
 Use `animations` when a pet package uses a different row or frame count.
+
+## V2 look directions
+
+Pass the manifest through `pet` to select V2 automatically. `lookDirection` accepts clockwise degrees from up or a screen-space vector where positive `x` points right and positive `y` points down:
+
+```tsx
+const pet = {
+  id: 'codey-v2',
+  displayName: 'Codey V2',
+  spriteVersionNumber: 2,
+  spritesheetPath: '/pets/codey-v2/spritesheet.webp',
+};
+
+<PetX pet={pet} lookDirection={{ x: 1, y: -1 }} size={192} />;
+```
+
+For a direct `src`, pass `spriteVersionNumber={2}`. A zero vector, a vector inside `lookDeadzone`, or an omitted `lookDirection` falls back to the selected standard animation. V1 manifests ignore look input and continue rendering the 9-row atlas.
 
 ## Examples
 

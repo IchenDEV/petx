@@ -29,7 +29,7 @@ test('site footer shows the GitHub link without unrelated footer items', async (
 test('site links to the official Codex pets builder docs', async () => {
   const source = await readFile(mainUrl, 'utf8');
 
-  assert.match(source, /https:\/\/developers\.openai\.com\/codex\/app\/settings#codex-pets/);
+  assert.match(source, /https:\/\/learn\.chatgpt\.com\/docs\/pets\?surface=app/);
   assert.match(source, /buildPets: 'Build your own pets'/);
   assert.match(source, /buildPets: '创建自己的宠物'/);
   assert.doesNotMatch(source, /Build your own pets\?/);
@@ -67,6 +67,16 @@ test('quickstart has a framework selector and framework-specific commands', asyn
   assert.match(source, /<PetX/);
   assert.match(source, /<pet-x/);
   assert.match(source, /@petx\/svelte\/styles\.css/);
+});
+
+test('site documents v2 manifests and look-direction props while labeling the v1 demo', async () => {
+  const source = await readFile(mainUrl, 'utf8');
+
+  assert.match(source, /name: 'spriteVersionNumber'/);
+  assert.match(source, /name: 'lookDirection'/);
+  assert.match(source, /name: 'lookDeadzone'/);
+  assert.match(source, /V2 8 x 11 atlases/);
+  assert.match(source, /V1 8 x 9 demo/);
 });
 
 test('site introduces React Native as a rendering target', async () => {

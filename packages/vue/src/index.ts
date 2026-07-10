@@ -6,6 +6,7 @@ import {
   resolvePetSpritesheet,
   type CodexPetAnimations,
   type CodexPetAtlas,
+  type CodexPetLookDirection,
   type CodexPetManifest,
 } from '@petx/core';
 
@@ -27,6 +28,9 @@ export const PetX = defineComponent({
     frameInterval: Number,
     atlas: Object as PropType<Partial<CodexPetAtlas>>,
     animations: Object as PropType<CodexPetAnimations>,
+    spriteVersionNumber: Number,
+    lookDirection: [Number, Object] as PropType<CodexPetLookDirection>,
+    lookDeadzone: Number,
     size: [Number, String] as PropType<number | string>,
     offsetX: [Number, String] as PropType<number | string>,
     offsetY: [Number, String] as PropType<number | string>,
@@ -48,6 +52,10 @@ export const PetX = defineComponent({
         offsetY: props.offsetY,
         atlas: props.atlas,
         animations: props.animations,
+        manifest: props.pet,
+        spriteVersionNumber: props.spriteVersionNumber,
+        lookDirection: props.lookDirection,
+        lookDeadzone: props.lookDeadzone,
       }),
     );
 
@@ -108,4 +116,4 @@ export const PetX = defineComponent({
 
 export const CodexPet = PetX;
 
-export type { CodexPetAnimations, CodexPetAtlas, CodexPetManifest };
+export type { CodexPetAnimations, CodexPetAtlas, CodexPetLookDirection, CodexPetManifest };

@@ -29,7 +29,7 @@ const frameworks = [
 
 const pets = ['frieren', 'jobs', 'trumpet'];
 const aiGuideUrl = 'https://github.com/IchenDEV/petx/blob/main/docs/AI_AGENT_INTEGRATION.md';
-const codexPetsDocsUrl = 'https://developers.openai.com/codex/app/settings#codex-pets';
+const codexPetsDocsUrl = 'https://learn.chatgpt.com/docs/pets?surface=app';
 const assetPath = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
 
 const props = [
@@ -142,6 +142,33 @@ const props = [
     },
   },
   {
+    name: 'spriteVersionNumber',
+    type: 'number',
+    defaultValue: 'manifest or V1',
+    description: {
+      en: 'Set to 2 for a direct V2 spritesheet; `pet.spriteVersionNumber` is detected automatically.',
+      zh: '直接使用 V2 spritesheet 时设为 2；传入 pet 时会自动读取 `pet.spriteVersionNumber`。',
+    },
+  },
+  {
+    name: 'lookDirection',
+    type: 'number | { x, y }',
+    defaultValue: '-',
+    description: {
+      en: 'V2 look direction as clockwise degrees from up or a screen-space vector.',
+      zh: 'V2 注视方向：从正上方顺时针的角度，或屏幕坐标向量。',
+    },
+  },
+  {
+    name: 'lookDeadzone',
+    type: 'number',
+    defaultValue: '0',
+    description: {
+      en: 'Vector magnitude that falls back to the selected standard animation.',
+      zh: '向量长度小于等于该值时，回退到选中的普通动画。',
+    },
+  },
+  {
     name: 'title',
     type: 'string',
     defaultValue: '-',
@@ -239,7 +266,7 @@ const content = {
       },
       {
         title: 'Pass a spritesheet',
-        body: 'The default atlas is 8 x 9 with 192 x 208 pixels per frame.',
+        body: 'PetX supports legacy 8 x 9 atlases and V2 8 x 11 atlases with 192 x 208 pixels per frame.',
         code: 'src="/pets/frieren/spritesheet.webp"',
       },
     ],
@@ -249,7 +276,7 @@ const content = {
     playgroundBody: 'The controls update the preview and code in real time, so developers can copy the exact integration.',
     codeTabsAria: 'Code examples',
     propsTitle: 'Every useful parameter is explicit.',
-    propsBody: 'Defaults fit the current Codex pet format, while custom atlases, animation rows, and padding offsets stay configurable.',
+    propsBody: 'Manifest-aware defaults preserve V1 and enable V2 look directions, while custom atlases, animation rows, and padding offsets stay configurable.',
     propsHead: {
       prop: 'Prop',
       type: 'Type',
@@ -258,7 +285,7 @@ const content = {
     },
     atlasTitle: 'Built for the Codex pet atlas.',
     atlasBody:
-      'PetX keeps frame math in `@petx/core`, then maps it into CSS variables for every framework package. Per-pet offsets handle transparent padding without changing atlas coordinates.',
+      'This V1 sheet shows rows 0-8. V2 keeps those rows and adds two rows with 16 clockwise look directions. PetX selects the layout from `spriteVersionNumber` and maps frame math into every framework package.',
     atlasAria: 'Codex pet atlas geometry',
     galleryTitle: 'Made for character galleries too.',
     galleryBody: 'The same component can render packs, previews, stores, docs, and desktop companion pickers.',
@@ -270,7 +297,7 @@ const content = {
       offsetY: 'Offset Y',
       frameInterval: 'Frame interval',
       playing: 'Playing',
-      atlasFooter: '8 x 9 atlas',
+      atlasFooter: 'V1 8 x 9 demo',
       frameFooter: '192 x 208 frame',
       loopSuffix: 'ms loop',
       petTitle: 'Frieren Codex pet',
@@ -311,7 +338,7 @@ const content = {
       },
       {
         title: '传入 spritesheet',
-        body: '默认支持 8 x 9、单帧 192 x 208 的 Codex pet atlas。',
+        body: '同时支持旧版 8 x 9 与 V2 8 x 11 atlas，单帧均为 192 x 208。',
         code: 'src="/pets/frieren/spritesheet.webp"',
       },
     ],
@@ -321,7 +348,7 @@ const content = {
     playgroundBody: '这里的控件会实时更新预览和代码，开发者可以直接复制对应框架的写法。',
     codeTabsAria: '代码示例',
     propsTitle: '常用参数都直接暴露。',
-    propsBody: '默认值适合当前 Codex pet 格式；特殊 atlas、特殊动画行、透明边距都可以配置。',
+    propsBody: 'manifest 感知的默认值会保留 V1 行为并启用 V2 注视方向；特殊 atlas、动画行和透明边距仍可配置。',
     propsHead: {
       prop: '属性',
       type: '类型',
@@ -330,7 +357,7 @@ const content = {
     },
     atlasTitle: '为 Codex pet atlas 设计。',
     atlasBody:
-      'PetX 在 `@petx/core` 里处理帧计算，再把结果映射成各框架都能用的 CSS 变量。每个宠物可以单独配置偏移，处理透明边距带来的视觉位置问题。',
+      '这里展示的是 V1 的 0-8 行；V2 保留这些行，并新增两行共 16 个顺时针注视方向。PetX 根据 `spriteVersionNumber` 选择布局，再把帧计算映射到各框架。',
     atlasAria: 'Codex pet atlas 结构',
     galleryTitle: '也适合角色图库。',
     galleryBody: '同一个组件可以用于角色包、预览页、商店、文档和桌面伴侣选择器。',
@@ -342,7 +369,7 @@ const content = {
       offsetY: 'Y 偏移',
       frameInterval: '帧间隔',
       playing: '播放',
-      atlasFooter: '8 x 9 图集',
+      atlasFooter: 'V1 8 x 9 示例',
       frameFooter: '192 x 208 单帧',
       loopSuffix: 'ms 循环',
       petTitle: 'Frieren Codex 宠物',

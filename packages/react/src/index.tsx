@@ -6,6 +6,7 @@ import {
   resolvePetSpritesheet,
   type CodexPetAnimations,
   type CodexPetAtlas,
+  type CodexPetLookDirection,
   type CodexPetManifest,
 } from '@petx/core';
 
@@ -19,6 +20,9 @@ export type PetXProps = {
   frameInterval?: number;
   atlas?: Partial<CodexPetAtlas>;
   animations?: CodexPetAnimations;
+  spriteVersionNumber?: number;
+  lookDirection?: CodexPetLookDirection;
+  lookDeadzone?: number;
   size?: number | string;
   offsetX?: number | string;
   offsetY?: number | string;
@@ -38,6 +42,9 @@ export function PetX({
   frameInterval,
   atlas,
   animations,
+  spriteVersionNumber,
+  lookDirection,
+  lookDeadzone,
   size,
   offsetX,
   offsetY,
@@ -79,6 +86,10 @@ export function PetX({
     offsetY,
     atlas,
     animations,
+    manifest: pet,
+    spriteVersionNumber,
+    lookDirection,
+    lookDeadzone,
   }) as React.CSSProperties;
 
   return (
@@ -95,4 +106,4 @@ export function PetX({
 
 export const CodexPet = PetX;
 
-export type { CodexPetAnimations, CodexPetAtlas, CodexPetManifest };
+export type { CodexPetAnimations, CodexPetAtlas, CodexPetLookDirection, CodexPetManifest };

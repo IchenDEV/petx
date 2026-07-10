@@ -16,6 +16,7 @@ import {
   resolvePetSpritesheet,
   type CodexPetAnimations,
   type CodexPetAtlas,
+  type CodexPetLookDirection,
   type CodexPetManifest,
 } from '@petx/core';
 
@@ -30,6 +31,9 @@ export type PetXProps = {
   frameInterval?: number;
   atlas?: Partial<CodexPetAtlas>;
   animations?: CodexPetAnimations;
+  spriteVersionNumber?: number;
+  lookDirection?: CodexPetLookDirection;
+  lookDeadzone?: number;
   size?: number;
   offsetX?: number;
   offsetY?: number;
@@ -54,6 +58,9 @@ export function PetX({
   frameInterval,
   atlas,
   animations,
+  spriteVersionNumber,
+  lookDirection,
+  lookDeadzone,
   size,
   offsetX = 0,
   offsetY = 0,
@@ -93,6 +100,10 @@ export function PetX({
     frame: currentFrame,
     atlas,
     animations,
+    manifest: pet,
+    spriteVersionNumber,
+    lookDirection,
+    lookDeadzone,
   });
   const scale = (size ?? spriteFrame.frameWidth) / spriteFrame.frameWidth;
   const displayWidth = spriteFrame.frameWidth * scale;
@@ -141,7 +152,7 @@ export function PetX({
 
 export const CodexPet = PetX;
 
-export type { CodexPetAnimations, CodexPetAtlas, CodexPetManifest, ImageSourcePropType };
+export type { CodexPetAnimations, CodexPetAtlas, CodexPetLookDirection, CodexPetManifest, ImageSourcePropType };
 
 function useReduceMotion(enabled: boolean): boolean {
   const [reduceMotion, setReduceMotion] = useState(false);

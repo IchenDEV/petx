@@ -8,6 +8,7 @@
     resolvePetSpritesheet,
     type CodexPetAnimations,
     type CodexPetAtlas,
+    type CodexPetLookDirection,
     type CodexPetManifest,
   } from '@petx/core';
 
@@ -20,6 +21,9 @@
   export let frameInterval: number | undefined = undefined;
   export let atlas: Partial<CodexPetAtlas> | undefined = undefined;
   export let animations: CodexPetAnimations | undefined = undefined;
+  export let spriteVersionNumber: number | undefined = undefined;
+  export let lookDirection: CodexPetLookDirection | undefined = undefined;
+  export let lookDeadzone: number | undefined = undefined;
   export let size: number | string | undefined = undefined;
   export let offsetX: number | string | undefined = undefined;
   export let offsetY: number | string | undefined = undefined;
@@ -43,6 +47,10 @@
       offsetY,
       atlas,
       animations,
+      manifest: pet,
+      spriteVersionNumber,
+      lookDirection,
+      lookDeadzone,
     }),
   );
   $: restartTimer(animation, playing, frame, frameInterval, animations);
