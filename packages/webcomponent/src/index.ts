@@ -4,6 +4,7 @@ import {
   getCodexPetStyleVars,
   type CodexPetAnimations,
   type CodexPetAtlas,
+  type CodexPetLookDirection,
 } from '@petx/core';
 
 const elementStyles = `
@@ -41,6 +42,9 @@ export class PetXElement extends HTMLElement {
     'title',
     'atlas',
     'animations',
+    'sprite-version-number',
+    'look-direction',
+    'look-deadzone',
   ];
 
   private currentFrame = 0;
@@ -159,6 +163,34 @@ export class PetXElement extends HTMLElement {
     this.setOptionalJsonAttribute('animations', value);
   }
 
+  get spriteVersionNumber(): number | undefined {
+    return readNumber(this.getAttribute('sprite-version-number'));
+  }
+
+  set spriteVersionNumber(value: number | undefined) {
+    this.setOptionalAttribute('sprite-version-number', value);
+  }
+
+  get lookDirection(): CodexPetLookDirection | undefined {
+    return readLookDirection(this.getAttribute('look-direction'));
+  }
+
+  set lookDirection(value: CodexPetLookDirection | undefined) {
+    if (typeof value === 'object') {
+      this.setOptionalJsonAttribute('look-direction', value);
+    } else {
+      this.setOptionalAttribute('look-direction', value);
+    }
+  }
+
+  get lookDeadzone(): number | undefined {
+    return readNumber(this.getAttribute('look-deadzone'));
+  }
+
+  set lookDeadzone(value: number | undefined) {
+    this.setOptionalAttribute('look-deadzone', value);
+  }
+
   private render() {
     const vars = getCodexPetStyleVars({
       src: this.src,
@@ -169,6 +201,9 @@ export class PetXElement extends HTMLElement {
       offsetY: this.offsetY,
       atlas: this.atlas,
       animations: this.animations,
+      spriteVersionNumber: this.spriteVersionNumber,
+      lookDirection: this.lookDirection,
+      lookDeadzone: this.lookDeadzone,
     });
 
     this.setAttribute('data-animation', this.animation);
@@ -266,3 +301,26 @@ function readJsonAttribute<T>(value: string | null): T | undefined {
     return undefined;
   }
 }
+
+function readLookDirection(value: string | null): CodexPetLookDirection | undefined {
+  const degrees = readNumber(value);
+  if (degrees !== undefined) {
+    return degrees;
+  }
+
+  const vector = readJsonAttribute<unknown>(value);
+  if (
+    typeof vector === 'object' &&
+    vector !== null &&
+    'x' in vector &&
+    'y' in vector &&
+    typeof vector.x === 'number' &&
+    typeof vector.y === 'number'
+  ) {
+    return { x: vector.x, y: vector.y };
+  }
+
+  return undefined;
+}
+
+export type { CodexPetLookDirection };

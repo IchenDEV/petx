@@ -17,4 +17,4 @@ import '@petx/vue/styles.css';
 </template>
 ```
 
-Use `animation`, `frame`, `playing`, `frameInterval`, `atlas`, `animations`, `offsetX`, and `offsetY` to tune playback and alignment.
+Use `animation`, `frame`, `playing`, `frameInterval`, `atlas`, `animations`, `offsetX`, and `offsetY` to tune playback and alignment. For V2, pass a `pet` manifest containing `spriteVersionNumber: 2` (or `:sprite-version-number="2"` with `src`) and set `look-direction` to clockwise degrees or a screen-space `{ x, y }` vector. V1 remains the default when the version is omitted.

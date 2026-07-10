@@ -1,5 +1,5 @@
 import type { Component } from 'svelte';
-import type { CodexPetAnimations, CodexPetAtlas, CodexPetManifest } from '@petx/core';
+import type { CodexPetAnimations, CodexPetAtlas, CodexPetLookDirection, CodexPetManifest } from '@petx/core';
 
 export type CodexPetProps = {
   src?: string;
@@ -11,6 +11,9 @@ export type CodexPetProps = {
   frameInterval?: number;
   atlas?: Partial<CodexPetAtlas>;
   animations?: CodexPetAnimations;
+  spriteVersionNumber?: number;
+  lookDirection?: CodexPetLookDirection;
+  lookDeadzone?: number;
   size?: number | string;
   offsetX?: number | string;
   offsetY?: number | string;

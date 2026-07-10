@@ -38,6 +38,28 @@ test('React package renders the shared Codex pet contract', () => {
   assertRenderedPet(html);
 });
 
+test('React and Vue derive v2 look rows from the pet manifest', async () => {
+  const v2Props = {
+    pet: {
+      id: 'v2',
+      displayName: 'V2 pet',
+      spriteVersionNumber: 2,
+      spritesheetPath: '/pets/v2/spritesheet.webp',
+    },
+    lookDirection: { x: -1, y: 0 },
+    playing: false,
+  };
+
+  for (const html of [
+    renderToStaticMarkup(React.createElement(ReactPetX, v2Props)),
+    await renderToString(h(VuePetX, v2Props)),
+  ]) {
+    assert.match(html, /--codex-pet-background-height:2288px/);
+    assert.match(html, /--codex-pet-x:-768px/);
+    assert.match(html, /--codex-pet-y:-2080px/);
+  }
+});
+
 test('React Native package renders atlas frames through native View and Image primitives', async () => {
   const packageJson = JSON.parse(await readFile(new URL('../packages/react-native/package.json', import.meta.url), 'utf8'));
   const entry = await readFile(new URL('../packages/react-native/dist/index.js', import.meta.url), 'utf8');
@@ -51,6 +73,8 @@ test('React Native package renders atlas frames through native View and Image pr
   assert.match(entry, /resizeMode: "stretch"/);
   assert.match(types, /source\?: ImageSourcePropType/);
   assert.match(types, /size\?: number/);
+  assert.match(types, /lookDirection\?: CodexPetLookDirection/);
+  assert.match(types, /spriteVersionNumber\?: number/);
 });
 
 test('Vue package renders the shared Codex pet contract', async () => {
@@ -113,6 +137,13 @@ test('Web Component package defines an element that applies the shared Codex pet
   const sprite = element.shadowRoot.children.find((child) => child.className === 'sprite');
   assert.equal(sprite.getAttribute('role'), 'img');
   assert.equal(sprite.getAttribute('aria-label'), 'Frieren pet');
+
+  element.setAttribute('sprite-version-number', '2');
+  element.setAttribute('look-direction', '{"x":1,"y":0}');
+  element.attributeChangedCallback();
+  assert.equal(element.style.getPropertyValue('--codex-pet-background-height'), '2288px');
+  assert.equal(element.style.getPropertyValue('--codex-pet-x'), '-768px');
+  assert.equal(element.style.getPropertyValue('--codex-pet-y'), '-1872px');
 });
 
 function installDomStub() {

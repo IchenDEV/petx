@@ -53,7 +53,7 @@ Replace `@petx/react` with the selected package.
 PetX renders a spritesheet URL. It does not bundle pet images.
 
 To create custom Codex pet assets, use the official Codex pets guide:
-https://developers.openai.com/codex/app/settings#codex-pets
+https://learn.chatgpt.com/docs/pets?surface=app
 
 The Codex app guide tells users to install the `hatch-pet` skill and then ask it to create a pet. Use the generated `spritesheet.webp` and `pet.json` files as the PetX asset source.
 
@@ -75,14 +75,14 @@ Use this URL in components:
 
 If the target app already stores static assets somewhere else, keep its convention and pass that URL to `src`.
 
-Default Codex pet atlas format:
+Supported Codex pet atlas formats:
 
-| Property | Value |
-| --- | --- |
-| columns | 8 |
-| rows | 9 |
-| frame size | 192 x 208 px |
-| full spritesheet | 1536 x 1872 px |
+| Version | Manifest | Grid | Full spritesheet |
+| --- | --- | --- | --- |
+| V1 | omit `spriteVersionNumber` | 8 x 9 | 1536 x 1872 px |
+| V2 | `spriteVersionNumber: 2` | 8 x 11 | 1536 x 2288 px |
+
+Both versions use 192 x 208 px frames. V2 rows 9-10 contain 16 clockwise look directions in 22.5-degree steps; `000°` means up. Keep the version field from the generated `pet.json`. Omitting it intentionally preserves V1 behavior.
 
 Default animation names:
 
@@ -97,6 +97,8 @@ waiting
 running
 review
 ```
+
+For V2, prefer passing the parsed manifest through `pet`; the renderer then derives the 11-row atlas automatically. `lookDirection` accepts clockwise degrees from up or a screen-space vector where positive `x` points right and positive `y` points down. With only a direct `src`, pass `spriteVersionNumber={2}` explicitly.
 
 ## React
 
@@ -310,6 +312,9 @@ The Web Component package does not require a CSS import.
 | `offsetY` | `number | string` | `0` | Vertical visual adjustment. |
 | `atlas` | `Partial<CodexPetAtlas>` | default atlas | Use for non-default frame sizes. |
 | `animations` | `CodexPetAnimations` | default animations | Use for custom row or frame counts. |
+| `spriteVersionNumber` | `number` | manifest value or V1 | Set to `2` for a direct V2 spritesheet without `pet`. |
+| `lookDirection` | `number \| { x: number; y: number }` | none | Select one of the 16 V2 look cells. Degrees run clockwise from up. |
+| `lookDeadzone` | `number` | `0` | Vector magnitude at or below this value falls back to the standard animation. |
 | `title` | `string` | none | Accessible image label. |
 
 For React Native, `size`, `offsetX`, and `offsetY` use numeric layout values.
@@ -317,7 +322,13 @@ For React Native, `size`, `offsetX`, and `offsetY` use numeric layout values.
 Web Component attribute names use kebab case:
 
 ```html
-<pet-x frame-interval="140" offset-x="0" offset-y="0"></pet-x>
+<pet-x
+  frame-interval="140"
+  offset-x="0"
+  offset-y="0"
+  sprite-version-number="2"
+  look-direction='{"x":1,"y":0}'
+></pet-x>
 ```
 
 ## Placement Guidance
@@ -357,6 +368,8 @@ Then verify in a browser:
 
 - The page contains an element with class `codex-pet`, or a `<pet-x>` custom element.
 - The rendered element has `--codex-pet-src` pointing at the spritesheet URL.
+- V1 renders a `1872px` background height; V2 renders `2288px` when the manifest/version is supplied.
+- A V2 cardinal look input maps to row 9 or 10, while an omitted/zero/deadzone input returns to the selected standard animation.
 - The pet is visible and not clipped.
 - The selected animation changes frames unless `playing={false}` or `frame` is set.
 - The browser network panel can load `spritesheet.webp` with HTTP 200.

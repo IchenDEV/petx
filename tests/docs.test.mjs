@@ -38,6 +38,6 @@ test('AI integration guide is actionable for supported frameworks', async () => 
 test('AI integration guide points agents to the official custom pet docs', async () => {
   const guide = await readFile(aiGuideUrl, 'utf8');
 
-  assert.match(guide, /https:\/\/developers\.openai\.com\/codex\/app\/settings#codex-pets/);
+  assert.match(guide, /https:\/\/learn\.chatgpt\.com\/docs\/pets\?surface=app/);
   assert.match(guide, /hatch-pet/);
 });
