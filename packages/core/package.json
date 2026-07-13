@@ -1,6 +1,6 @@
 {
   "name": "@petx/core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Shared frame math, types, and CSS variable helpers for Codex pet atlases.",
   "license": "MIT",
   "type": "module",

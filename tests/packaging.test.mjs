@@ -28,7 +28,7 @@ test('root package uses pnpm workspace commands for published packages only', as
   const rootPackage = await readJson('package.json');
 
   assert.equal(rootPackage.private, true);
-  assert.equal(rootPackage.version, '0.1.0');
+  assert.equal(rootPackage.version, '0.2.0');
   assert.equal(rootPackage.packageManager, 'pnpm@10.32.1');
   assert.equal(rootPackage.workspaces, undefined);
   assert.match(rootPackage.scripts['pack:check'], /pnpm -r .* pack --dry-run --json/);
@@ -73,7 +73,7 @@ test('published package manifests have npm registry metadata and precise exports
     const packageJson = await readJson(`${pkg.dir}/package.json`);
 
     assert.equal(packageJson.name, pkg.name);
-    assert.equal(packageJson.version, '0.1.0');
+    assert.equal(packageJson.version, '0.2.0');
     assert.equal(packageJson.license, 'MIT');
     assert.ok(packageJson.description.length > 20);
     assert.equal(packageJson.homepage, homepage);

@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 - 2026-07-13
 
 - Add Codex pet V2 manifest, 8 x 11 atlas, and 16-direction look support.
 - Preserve V1 behavior when `spriteVersionNumber` is omitted.
