@@ -1,6 +1,6 @@
 {
   "name": "@petx/svelte",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Svelte component for rendering animated Codex pet spritesheets.",
   "license": "MIT",
   "type": "module",
