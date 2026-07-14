@@ -80,14 +80,21 @@ test('quickstart has a framework selector and framework-specific commands', asyn
   assert.match(source, /@petx\/svelte\/styles\.css/);
 });
 
-test('site documents v2 manifests and look-direction props while labeling the v1 demo', async () => {
+test('site demonstrates a v2 manifest and look-direction controls with the v2 Frieren atlas', async () => {
   const source = await readFile(mainUrl, 'utf8');
 
   assert.match(source, /name: 'spriteVersionNumber'/);
   assert.match(source, /name: 'lookDirection'/);
   assert.match(source, /name: 'lookDeadzone'/);
   assert.match(source, /V2 8 x 11 atlases/);
-  assert.match(source, /V1 8 x 9 demo/);
+  assert.match(source, /V2 8 x 11 demo/);
+  assert.match(source, /const frierenPet =/);
+  assert.match(source, /spriteVersionNumber: 2/);
+  assert.match(source, /lookDirection: 90/);
+  assert.match(source, /Array\.from\(\{ length: 88 \}\)/);
+  assert.match(source, /look 000°/);
+  assert.match(source, /look 180°/);
+  assert.doesNotMatch(source, /V1 8 x 9 demo/);
 });
 
 test('site introduces React Native as a rendering target', async () => {
