@@ -16,6 +16,8 @@ const atlasLabels: Record<number, string> = {
   48: 'waiting',
   56: 'running',
   64: 'review',
+  72: 'look 000°',
+  80: 'look 180°',
 };
 
 const frameworks = [
@@ -32,6 +34,13 @@ const aiGuideUrl = 'https://github.com/IchenDEV/petx/blob/main/docs/AI_AGENT_INT
 const codexPetsDocsUrl = 'https://learn.chatgpt.com/docs/pets?surface=app';
 const releaseUrl = 'https://github.com/IchenDEV/petx/releases/tag/v0.2.0';
 const assetPath = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
+const frierenPet = {
+  id: 'frieren',
+  displayName: 'Frieren',
+  description: 'A white-haired elf mage rendered as a compact V2 Codex pet.',
+  spriteVersionNumber: 2,
+  spritesheetPath: assetPath('pets/frieren/spritesheet.webp'),
+} as const;
 
 const props = [
   {
@@ -200,32 +209,32 @@ const quickstartByFramework: Record<FrameworkName, { install: string; importCode
   React: {
     install: 'npm i @petx/react',
     importCode: "import { PetX } from '@petx/react';\nimport '@petx/react/styles.css';",
-    usageCode: '<PetX src="/pets/frieren/spritesheet.webp" animation="idle" />',
+    usageCode: '<PetX src="/pets/frieren/spritesheet.webp" spriteVersionNumber={2} lookDirection={90} />',
   },
   'React Native': {
     install: 'npm i @petx/react-native',
     importCode: "import { PetX } from '@petx/react-native';",
-    usageCode: '<PetX source={require("./assets/pets/frieren/spritesheet.webp")} animation="idle" />',
+    usageCode: '<PetX source={require("./assets/pets/frieren/spritesheet.webp")} spriteVersionNumber={2} lookDirection={90} />',
   },
   Vue: {
     install: 'npm i @petx/vue',
     importCode: "import { PetX } from '@petx/vue';\nimport '@petx/vue/styles.css';",
-    usageCode: '<PetX src="/pets/frieren/spritesheet.webp" animation="idle" />',
+    usageCode: '<PetX src="/pets/frieren/spritesheet.webp" :sprite-version-number="2" :look-direction="90" />',
   },
   Svelte: {
     install: 'npm i @petx/svelte',
     importCode: "import PetX from '@petx/svelte';\nimport '@petx/svelte/styles.css';",
-    usageCode: '<PetX src="/pets/frieren/spritesheet.webp" animation="idle" />',
+    usageCode: '<PetX src="/pets/frieren/spritesheet.webp" spriteVersionNumber={2} lookDirection={90} />',
   },
   Solid: {
     install: 'npm i @petx/solid',
     importCode: "import { PetX } from '@petx/solid';\nimport '@petx/solid/styles.css';",
-    usageCode: '<PetX src="/pets/frieren/spritesheet.webp" animation="idle" />',
+    usageCode: '<PetX src="/pets/frieren/spritesheet.webp" spriteVersionNumber={2} lookDirection={90} />',
   },
   'Web Component': {
     install: 'npm i @petx/webcomponent',
     importCode: "import { definePetXElement } from '@petx/webcomponent';\n\ndefinePetXElement();",
-    usageCode: '<pet-x src="/pets/frieren/spritesheet.webp" animation="idle"></pet-x>',
+    usageCode: '<pet-x src="/pets/frieren/spritesheet.webp" sprite-version-number="2" look-direction="90"></pet-x>',
   },
 };
 
@@ -286,21 +295,23 @@ const content = {
       defaultValue: 'Default',
       use: 'Use',
     },
-    atlasTitle: 'Built for the Codex pet atlas.',
+    atlasTitle: 'Built for the V2 Codex pet atlas.',
     atlasBody:
-      'This V1 sheet shows rows 0-8. V2 keeps those rows and adds two rows with 16 clockwise look directions. PetX selects the layout from `spriteVersionNumber` and maps frame math into every framework package.',
+      'This complete V2 sheet keeps the nine standard animation rows and adds two rows with 16 clockwise look directions. PetX reads `spriteVersionNumber: 2`, selects the 8 x 11 layout, and maps frame math into every framework package.',
     atlasAria: 'Codex pet atlas geometry',
     galleryTitle: 'Made for character galleries too.',
     galleryBody: 'The same component can render packs, previews, stores, docs, and desktop companion pickers.',
     demo: {
       aria: 'Interactive PetX demo',
       animation: 'Animation',
+      lookDirection: 'Look direction',
+      animationMode: 'Standard animation',
       size: 'Size',
       offsetX: 'Offset X',
       offsetY: 'Offset Y',
       frameInterval: 'Frame interval',
       playing: 'Playing',
-      atlasFooter: 'V1 8 x 9 demo',
+      atlasFooter: 'V2 8 x 11 demo',
       frameFooter: '192 x 208 frame',
       loopSuffix: 'ms loop',
       petTitle: 'Frieren Codex pet',
@@ -360,21 +371,23 @@ const content = {
       defaultValue: '默认值',
       use: '用途',
     },
-    atlasTitle: '为 Codex pet atlas 设计。',
+    atlasTitle: '为 V2 Codex pet atlas 设计。',
     atlasBody:
-      '这里展示的是 V1 的 0-8 行；V2 保留这些行，并新增两行共 16 个顺时针注视方向。PetX 根据 `spriteVersionNumber` 选择布局，再把帧计算映射到各框架。',
+      '这里展示的是完整 V2 atlas：保留九行标准动画，并新增两行共 16 个顺时针注视方向。PetX 读取 `spriteVersionNumber: 2`，选择 8 x 11 布局，再把帧计算映射到各框架。',
     atlasAria: 'Codex pet atlas 结构',
     galleryTitle: '也适合角色图库。',
     galleryBody: '同一个组件可以用于角色包、预览页、商店、文档和桌面伴侣选择器。',
     demo: {
       aria: 'PetX 交互示例',
       animation: '动画',
+      lookDirection: '注视方向',
+      animationMode: '标准动画',
       size: '尺寸',
       offsetX: 'X 偏移',
       offsetY: 'Y 偏移',
       frameInterval: '帧间隔',
       playing: '播放',
-      atlasFooter: 'V1 8 x 9 示例',
+      atlasFooter: 'V2 8 x 11 示例',
       frameFooter: '192 x 208 单帧',
       loopSuffix: 'ms 循环',
       petTitle: 'Frieren Codex 宠物',
@@ -385,12 +398,16 @@ const content = {
 function codeFor(framework: FrameworkName, options: DemoOptions) {
   const shared = {
     animation: options.animation,
+    lookDirection: options.lookDirection,
     size: options.size,
     offsetX: options.offsetX,
     offsetY: options.offsetY,
     frameInterval: options.frameInterval,
     playing: options.playing,
   };
+  const reactLookProp = shared.lookDirection === null ? '' : `\n      lookDirection={${shared.lookDirection}}`;
+  const vueLookProp = shared.lookDirection === null ? '' : `\n    :look-direction="${shared.lookDirection}"`;
+  const webLookAttribute = shared.lookDirection === null ? '' : `\n    look-direction="${shared.lookDirection}"`;
 
   if (framework === 'Vue') {
     return `<script setup lang="ts">
@@ -402,6 +419,7 @@ import '@petx/vue/styles.css';
   <PetX
     src="/pets/frieren/spritesheet.webp"
     animation="${shared.animation}"
+    :sprite-version-number="2"${vueLookProp}
     :size="${shared.size}"
     :offset-x="${shared.offsetX}"
     :offset-y="${shared.offsetY}"
@@ -419,6 +437,7 @@ export function Preview() {
     <PetX
       source={require("./assets/pets/frieren/spritesheet.webp")}
       animation="${shared.animation}"
+      spriteVersionNumber={2}${reactLookProp}
       size={${shared.size}}
       offsetX={${shared.offsetX}}
       offsetY={${shared.offsetY}}
@@ -438,6 +457,7 @@ export function Preview() {
 <PetX
   src="/pets/frieren/spritesheet.webp"
   animation="${shared.animation}"
+  spriteVersionNumber={2}${reactLookProp}
   size={${shared.size}}
   offsetX={${shared.offsetX}}
   offsetY={${shared.offsetY}}
@@ -455,6 +475,7 @@ export function Preview() {
     <PetX
       src="/pets/frieren/spritesheet.webp"
       animation="${shared.animation}"
+      spriteVersionNumber={2}${reactLookProp}
       size={${shared.size}}
       offsetX={${shared.offsetX}}
       offsetY={${shared.offsetY}}
@@ -474,6 +495,7 @@ document.body.innerHTML = \`
   <pet-x
     src="/pets/frieren/spritesheet.webp"
     animation="${shared.animation}"
+    sprite-version-number="2"${webLookAttribute}
     size="${shared.size}"
     offset-x="${shared.offsetX}"
     offset-y="${shared.offsetY}"
@@ -491,6 +513,7 @@ export function Preview() {
     <PetX
       src="/pets/frieren/spritesheet.webp"
       animation="${shared.animation}"
+      spriteVersionNumber={2}${reactLookProp}
       size={${shared.size}}
       offsetX={${shared.offsetX}}
       offsetY={${shared.offsetY}}
@@ -615,6 +638,7 @@ function GitHubIcon() {
 
 type DemoOptions = {
   animation: string;
+  lookDirection: number | null;
   size: number;
   offsetX: number;
   offsetY: number;
@@ -633,6 +657,7 @@ function App() {
   const [locale, setLocale] = useState<Locale>('en');
   const [demo, setDemo] = useState<DemoOptions>({
     animation: 'idle',
+    lookDirection: 90,
     size: 286,
     offsetX: 0,
     offsetY: 0,
@@ -841,7 +866,7 @@ function App() {
         <div className="atlas-board" aria-label={t.atlasAria}>
           <img src={assetPath('pets/frieren/spritesheet.webp')} alt="" aria-hidden="true" />
           <div className="atlas-grid" aria-hidden="true">
-            {Array.from({ length: 72 }).map((_, index) => (
+            {Array.from({ length: 88 }).map((_, index) => (
               <span key={index}>
                 {atlasLabels[index] ? <span className="atlas-row-label">{atlasLabels[index]}</span> : null}
               </span>
@@ -861,6 +886,7 @@ function App() {
               <div className="pet-thumb">
                 <PetX
                   src={assetPath(`pets/${pet}/spritesheet.webp`)}
+                  spriteVersionNumber={pet === 'frieren' ? 2 : undefined}
                   animation={index % 2 === 0 ? 'idle' : 'waving'}
                   size={126}
                   offsetX={pet === 'frieren' ? 7 : 0}
@@ -909,12 +935,26 @@ function PetPlayground({
             ))}
           </select>
         </label>
+        <label>
+          {labels.lookDirection}
+          <select
+            value={demo.lookDirection ?? 'animation'}
+            onChange={(event) => onChange('lookDirection', event.target.value === 'animation' ? null : Number(event.target.value))}
+          >
+            <option value="animation">{labels.animationMode}</option>
+            <option value="0">000° · ↑</option>
+            <option value="90">090° · →</option>
+            <option value="180">180° · ↓</option>
+            <option value="270">270° · ←</option>
+          </select>
+        </label>
       </div>
       <div className="demo-stage">
         <div className="pet-preview-slot">
           <PetX
-            src={assetPath('pets/frieren/spritesheet.webp')}
+            pet={frierenPet}
             animation={demo.animation}
+            lookDirection={demo.lookDirection ?? undefined}
             size={demo.size}
             offsetX={demo.offsetX}
             offsetY={demo.offsetY}
