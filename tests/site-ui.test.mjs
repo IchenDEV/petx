@@ -53,6 +53,17 @@ test('hero install path points code agents to the GitHub AI integration guide', 
   assert.doesNotMatch(heroActions, /npm i @petx\/react/);
 });
 
+test('site identifies and links the current 0.2.0 release', async () => {
+  const source = await readFile(mainUrl, 'utf8');
+
+  assert.match(source, /https:\/\/github\.com\/IchenDEV\/petx\/releases\/tag\/v0\.2\.0/);
+  assert.match(source, /releaseLabel: 'v0\.2\.0'/);
+  assert.match(source, /V2 atlas support is now available across all six renderers\./);
+  assert.match(source, /V2 atlas 支持现已覆盖全部六种渲染目标。/);
+  assert.match(source, /className="release-badge"/);
+  assert.match(source, /className="release-callout"/);
+});
+
 test('quickstart has a framework selector and framework-specific commands', async () => {
   const source = await readFile(mainUrl, 'utf8');
 
