@@ -89,6 +89,7 @@ test('site demonstrates a v2 manifest and look-direction controls with the v2 Fr
   assert.match(source, /V2 8 x 11 atlases/);
   assert.match(source, /V2 8 x 11 demo/);
   assert.match(source, /const frierenPet =/);
+  assert.match(source, /frierenSpritesheetPath.*\?v=2/);
   assert.match(source, /spriteVersionNumber: 2/);
   assert.match(source, /lookDirection: 90/);
   assert.match(source, /Array\.from\(\{ length: 88 \}\)/);
@@ -161,7 +162,7 @@ test('site is configured for the custom-domain GitHub Pages root', async () => {
 
   assert.match(viteConfig, /base: '\/'/);
   assert.match(source, /const assetPath = \(path: string\) => `\$\{import\.meta\.env\.BASE_URL\}\$\{path\.replace\(\//);
-  assert.match(source, /src=\{assetPath\('pets\/frieren\/spritesheet\.webp'\)\}/);
+  assert.match(source, /src=\{frierenSpritesheetPath\}/);
   assert.match(workflow, /pnpm\/action-setup@v4/);
   assert.match(workflow, /pnpm install --frozen-lockfile/);
   assert.doesNotMatch(workflow, /GITHUB_PAGES: 'true'/);

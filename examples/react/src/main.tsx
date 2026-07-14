@@ -34,12 +34,13 @@ const aiGuideUrl = 'https://github.com/IchenDEV/petx/blob/main/docs/AI_AGENT_INT
 const codexPetsDocsUrl = 'https://learn.chatgpt.com/docs/pets?surface=app';
 const releaseUrl = 'https://github.com/IchenDEV/petx/releases/tag/v0.2.0';
 const assetPath = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
+const frierenSpritesheetPath = `${assetPath('pets/frieren/spritesheet.webp')}?v=2`;
 const frierenPet = {
   id: 'frieren',
   displayName: 'Frieren',
   description: 'A white-haired elf mage rendered as a compact V2 Codex pet.',
   spriteVersionNumber: 2,
-  spritesheetPath: assetPath('pets/frieren/spritesheet.webp'),
+  spritesheetPath: frierenSpritesheetPath,
 } as const;
 
 const props = [
@@ -864,7 +865,7 @@ function App() {
           <p>{t.atlasBody}</p>
         </div>
         <div className="atlas-board" aria-label={t.atlasAria}>
-          <img src={assetPath('pets/frieren/spritesheet.webp')} alt="" aria-hidden="true" />
+          <img src={frierenSpritesheetPath} alt="" aria-hidden="true" />
           <div className="atlas-grid" aria-hidden="true">
             {Array.from({ length: 88 }).map((_, index) => (
               <span key={index}>
@@ -885,7 +886,7 @@ function App() {
             <article key={pet}>
               <div className="pet-thumb">
                 <PetX
-                  src={assetPath(`pets/${pet}/spritesheet.webp`)}
+                  src={pet === 'frieren' ? frierenSpritesheetPath : assetPath(`pets/${pet}/spritesheet.webp`)}
                   spriteVersionNumber={pet === 'frieren' ? 2 : undefined}
                   animation={index % 2 === 0 ? 'idle' : 'waving'}
                   size={126}
