@@ -30,6 +30,7 @@ const frameworks = [
 const pets = ['frieren', 'jobs', 'trumpet'];
 const aiGuideUrl = 'https://github.com/IchenDEV/petx/blob/main/docs/AI_AGENT_INTEGRATION.md';
 const codexPetsDocsUrl = 'https://learn.chatgpt.com/docs/pets?surface=app';
+const releaseUrl = 'https://github.com/IchenDEV/petx/releases/tag/v0.2.0';
 const assetPath = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
 
 const props = [
@@ -239,6 +240,8 @@ const content = {
       atlas: 'Atlas',
     },
     install: 'Install',
+    releaseLabel: 'v0.2.0',
+    releaseSummary: 'V2 atlas support is now available across all six renderers.',
     themeLight: 'Light',
     themeDark: 'Dark',
     languageLabel: 'Language',
@@ -313,6 +316,8 @@ const content = {
       atlas: '图集',
     },
     install: '安装',
+    releaseLabel: 'v0.2.0',
+    releaseSummary: 'V2 atlas 支持现已覆盖全部六种渲染目标。',
     themeLight: '浅色',
     themeDark: '深色',
     languageLabel: '语言',
@@ -657,10 +662,15 @@ function App() {
   return (
     <main>
       <nav className="site-nav" aria-label={t.navAria}>
-        <a className="brand" href="#top" aria-label={t.brandAria}>
-          <span className="brand-mark" aria-hidden="true" />
-          <span>PetX</span>
-        </a>
+        <div className="brand-group">
+          <a className="brand" href="#top" aria-label={t.brandAria}>
+            <span className="brand-mark" aria-hidden="true" />
+            <span>PetX</span>
+          </a>
+          <a className="release-badge" href={releaseUrl} target="_blank" rel="noreferrer">
+            {t.releaseLabel}
+          </a>
+        </div>
         <div className="nav-links">
           <a href="#quickstart">{t.nav.quickstart}</a>
           <a href="#playground">{t.nav.playground}</a>
@@ -706,6 +716,10 @@ function App() {
           ))}
         </div>
         <div className="hero-content">
+          <a className="release-callout" href={releaseUrl} target="_blank" rel="noreferrer">
+            <strong>{t.releaseLabel}</strong>
+            <span>{t.releaseSummary}</span>
+          </a>
           <h1>{t.heroTitle}</h1>
           <p>{t.heroBody}</p>
           <div className="hero-actions" id="install">

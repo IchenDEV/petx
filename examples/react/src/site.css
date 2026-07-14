@@ -122,11 +122,16 @@ a {
   backdrop-filter: blur(16px);
 }
 
+.brand-group,
 .brand,
 .nav-links,
 .nav-action {
   display: inline-flex;
   align-items: center;
+}
+
+.brand-group {
+  gap: 12px;
 }
 
 .brand {
@@ -145,6 +150,17 @@ a {
     linear-gradient(180deg, transparent 45%, var(--brand-mark-ink) 45% 55%, transparent 55%),
     linear-gradient(180deg, var(--brand-mark-bg) 0 52%, var(--brand-mark-fill) 52% 100%);
   box-shadow: 3px 3px 0 var(--brand-mark-shadow);
+}
+
+.release-badge {
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 5px 9px;
+  background: var(--panel-soft);
+  color: var(--muted-strong);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 0.02em;
 }
 
 .nav-links {
@@ -241,6 +257,29 @@ a {
 .hero-content {
   align-self: center;
   padding-bottom: 26px;
+}
+
+.release-callout {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 8px 14px 8px 9px;
+  background: color-mix(in srgb, var(--panel) 88%, transparent);
+  color: var(--muted-strong);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.release-callout strong {
+  border-radius: 999px;
+  padding: 4px 8px;
+  background: var(--text);
+  color: var(--page-bg);
+  font-size: 12px;
+  letter-spacing: 0.02em;
 }
 
 .hero h1 {
@@ -943,6 +982,11 @@ a {
 
   .hero h1 {
     font-size: 54px;
+  }
+
+  .release-callout {
+    align-items: flex-start;
+    border-radius: 14px;
   }
 
   .demo-toolbar,
